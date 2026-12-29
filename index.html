@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша Історія Кохання ❤️ | З 2 листопада 2026</title>
+    <!-- Підключаємо Tailwind CSS для швидкої та адаптивної верстки -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Підключаємо гарні шрифти з підтримкою кирилиці -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '50%': { transform: 'scale(1.06)', opacity: '0.85' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базові стилі та теплий романтичний градієнт фону */
+        body {
+            background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 35%, #fce7f3 70%, #fdf2f8 100%);
+            background-attachment: fixed;
+            color: #4c0519;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Ефект матового скла (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(225, 29, 72, 0.12);
+        }
+
+        /* Стиль для підсвічування найближчого свята */
+        .glass-card-highlight {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid #f43f5e;
+            box-shadow: 0 15px 35px -5px rgba(244, 63, 94, 0.25);
+        }
+
+        /* Анімація плаваючих сердечок на фоні */
+        .floating-heart {
+            position: fixed;
+            bottom: -10vh;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseUp linear forwards;
+            user-select: none;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.45;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-120vh) translateX(var(--drift, 40px)) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Анімація конфетті з сердечок при натисканні кнопки */
+        .confetti-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            user-select: none;
+            animation: burstOut cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes burstOut {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.2) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+
+        /* Плавний перехід для модального вікна */
+        .modal-backdrop {
+            background: rgba(76, 5, 25, 0.3);
+            backdrop-filter: blur(6px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-rose-900">
+
+    <!-- Контейнер для фонових плаваючих сердечок -->
+    <div id="hearts-bg" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Основний контент -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-14 flex flex-col items-center gap-8 sm:gap-10">
+
+        <!-- Заголовок -->
+        <header class="text-center animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/70 border border-rose-200 text-rose-600 text-xs sm:text-sm font-medium shadow-sm mb-4">
+                <span class="inline-block w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                Разом з 2 листопада 2026 року
+            </div>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-rose-900 tracking-tight mb-3">
+                Наша Історія Кохання <span class="inline-block animate-pulse-soft text-rose-500">❤️</span>
+            </h1>
+            <p class="text-rose-700/80 text-base sm:text-lg max-w-xl mx-auto font-light">
+                Кожна мить поруч із тобою — це маленький всесвіт тепла, ніжності та щастя.
+            </p>
+        </header>
+
+        <!-- Головна картка лічильника часу разом -->
+        <section class="w-full glass-card rounded-3xl p-6 sm:p-10 text-center animate-fade-in-up" style="animation-delay: 0.1s;">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-rose-500 font-semibold mb-3">
+                Ми вже разом
+            </p>
+
+            <!-- Основний формат: X місяців і Y днів -->
+            <div id="main-counter" class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-rose-950 leading-tight mb-6">
+                Завантаження...
+            </div>
+
+            <!-- Детальний живий лічильник у реальному часі -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-2xl mx-auto pt-6 border-t border-rose-200/70">
+                <div class="bg-white/60 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div id="total-days" class="text-2xl sm:text-3xl font-bold text-rose-600 tabular-nums">0</div>
+                    <div id="total-days-label" class="text-xs sm:text-sm text-rose-800/70 mt-1">днів</div>
+                </div>
+                <div class="bg-white/60 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div id="live-hours" class="text-2xl sm:text-3xl font-bold text-rose-600 tabular-nums">00</div>
+                    <div id="live-hours-label" class="text-xs sm:text-sm text-rose-800/70 mt-1">годин</div>
+                </div>
+                <div class="bg-white/60 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div id="live-minutes" class="text-2xl sm:text-3xl font-bold text-rose-600 tabular-nums">00</div>
+                    <div id="live-minutes-label" class="text-xs sm:text-sm text-rose-800/70 mt-1">хвилин</div>
+                </div>
+                <div class="bg-white/60 rounded-2xl p-3 sm:p-4 shadow-sm">
+                    <div id="live-seconds" class="text-2xl sm:text-3xl font-bold text-rose-600 tabular-nums">00</div>
+                    <div id="live-seconds-label" class="text-xs sm:text-sm text-rose-800/70 mt-1">секунд</div>
+                </div>
+            </div>
+
+            <!-- Інтерактивна кнопка -->
+            <div class="mt-8">
+                <button id="love-btn" class="group relative inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white font-semibold text-base sm:text-lg shadow-lg shadow-rose-300/60 hover:shadow-xl hover:shadow-rose-400/70 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer">
+                    <span>Натисни на мене</span>
+                    <span class="text-xl group-hover:scale-125 transition-transform duration-300">💌</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Секція найближчих свят -->
+        <section class="w-full animate-fade-in-up" style="animation-delay: 0.2s;">
+            <div class="text-center mb-6">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-rose-900">
+                    Найближчі свята ✨
+                </h2>
+                <p class="text-rose-700/70 text-sm sm:text-base mt-1">
+                    Зворотний відлік до наших особливих днів
+                </p>
+            </div>
+
+            <!-- Сітка свят (автоматично генерується через JS) -->
+            <div id="holidays-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Картки свят з'являться тут -->
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer class="text-center text-rose-800/60 text-xs sm:text-sm pt-4 pb-8">
+            <p>Створено з любов'ю спеціально для нас 💞</p>
+            <p class="mt-1">Працює 24/7 у кожному ударі серця</p>
+        </footer>
+    </main>
+
+    <!-- Модальне вікно з компліментом -->
+    <div id="compliment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop opacity-0 transition-opacity duration-300">
+        <div class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-rose-200 transform scale-95 transition-transform duration-300" id="compliment-card">
+            <div class="text-5xl mb-4 animate-bounce">💖</div>
+            <h3 class="font-serif text-2xl font-bold text-rose-900 mb-3">
+                Для моєї найріднішої
+            </h3>
+            <p id="compliment-text" class="text-rose-800 text-lg leading-relaxed mb-6 font-medium">
+                Ти — найпрекрасніше, що сталося в моєму житті.
+            </p>
+            <button id="close-modal-btn" class="px-6 py-2.5 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-700 font-semibold transition-colors cursor-pointer">
+                І я тебе люблю! 🥰
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ==========================================
+         * 1. НАЛАШТУВАННЯ ТА ДАТА ПОЧАТКУ СТОСУНКІВ
+         * ==========================================
+         */
+        // Дата початку стосунків: 2 листопада 2026 року, 00:00:00 (місяць у JS: 0 = січень, 10 = листопад)
+        const START_DATE = new Date(2026, 10, 2, 0, 0, 0);
+
+        // Список свят для зворотного відліку
+        const HOLIDAYS = [
+            { id: 'new-year', name: 'Новий рік', emoji: '🎄', month: 0, day: 1 },
+            { id: 'valentine', name: 'День святого Валентина', emoji: '💘', month: 1, day: 14 },
+            { id: 'womens-day', name: '8 Березня', emoji: '🌷', month: 2, day: 8 },
+            { id: 'mykolai', name: 'День святого Миколая', emoji: '🎁', month: 11, day: 6 }
+        ];
+
+        // База теплих компліментів та побажань
+        const COMPLIMENTS = [
+            "Твоя усмішка здатна освітити навіть найпохмуріший день. ✨",
+            "Дякую тобі за те, що ти є. Поруч із тобою я стаю кращим. ❤️",
+            "Мені подобається абсолютно все: твій сміх, твій голос і те, як ти дивишся на мене. 🥰",
+            "З тобою кожен день схожий на маленьке свято. 🥂",
+            "Ти — мій спокій, моє натхнення і моє найбільше щастя. 🌸",
+            "Обіймати тебе — це моє найулюбленіше місце у всьому світі. 🤗",
+            "Я закохуюся в тебе знову і знову кожного дня. 💖",
+            "Нехай у твоїх очах завжди сяє радість, а я зроблю все, щоб так і було! 💫",
+            "Ти найніжніша, найрозумніша і найкрасивіша дівчина у всесвіті. 👑",
+            "Дякую долі за 2 листопада 2026 року — день, коли почалася наша казка. 📖"
+        ];
+
+        /**
+         * ==========================================
+         * 2. ДОПОМІЖНІ ФУНКЦІЇ ВІДМІНЮВАННЯ СЛІВ
+         * ==========================================
+         */
+        function pluralize(number, one, few, many) {
+            const absNum = Math.abs(number) % 100;
+            const lastDigit = absNum % 10;
+            if (absNum > 10 && absNum < 20) return many;
+            if (lastDigit > 1 && lastDigit < 5) return few;
+            if (lastDigit === 1) return one;
+            return many;
+        }
+
+        function padZero(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        /**
+         * ==========================================
+         * 3. ТОЧНИЙ РОЗРАХУНОК МІСЯЦІВ І ДНІВ
+         * ==========================================
+         */
+        function calculateExactMonthsAndDays(start, now) {
+            if (now < start) {
+                return { months: 0, days: 0, isFuture: true };
+            }
+
+            let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+            let days = now.getDate() - start.getDate();
+
+            // Якщо поточний день місяця менший за день початку стосунків,
+            // беремо попередній місяць і додаємо точну кількість днів у ньому
+            if (days < 0) {
+                months -= 1;
+                const prevMonthDate = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonthDate.getDate();
+            }
+
+            return { months, days, isFuture: false };
+        }
+
+        /**
+         * ==========================================
+         * 4. ОНОВЛЕННЯ ГОЛОВНОГО ЛІЧИЛЬНИКА
+         * ==========================================
+         */
+        function updateMainCounter() {
+            const now = new Date();
+            const mainCounterEl = document.getElementById('main-counter');
+
+            if (now < START_DATE) {
+                mainCounterEl.textContent = "Наша історія ось-ось почнеться! ✨";
+                return;
+            }
+
+            const { months, days } = calculateExactMonthsAndDays(START_DATE, now);
+
+            const monthLabel = pluralize(months, 'місяць', 'місяці', 'місяців');
+            const dayLabel = pluralize(days, 'день', 'дні', 'днів');
+
+            // Форматування головного напису «X місяців і Y днів»
+            if (months === 0) {
+                mainCounterEl.innerHTML = `<span class="text-rose-600">${days}</span> ${dayLabel}`;
+            } else {
+                mainCounterEl.innerHTML = `<span class="text-rose-600">${months}</span> ${monthLabel} і <span class="text-rose-600">${days}</span> ${dayLabel}`;
+            }
+
+            // Точна різниця в мілісекундах для живого таймера
+            const diffMs = now - START_DATE;
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+
+            const displayHours = totalHours % 24;
+            const displayMinutes = totalMinutes % 60;
+            const displaySeconds = totalSeconds % 60;
+
+            document.getElementById('total-days').textContent = totalDays;
+            document.getElementById('total-days-label').textContent = pluralize(totalDays, 'день', 'дні', 'днів');
+
+            document.getElementById('live-hours').textContent = padZero(displayHours);
+            document.getElementById('live-hours-label').textContent = pluralize(displayHours, 'година', 'години', 'годин');
+
+            document.getElementById('live-minutes').textContent = padZero(displayMinutes);
+            document.getElementById('live-minutes-label').textContent = pluralize(displayMinutes, 'хвилина', 'хвилини', 'хвилин');
+
+            document.getElementById('live-seconds').textContent = padZero(displaySeconds);
+            document.getElementById('live-seconds-label').textContent = pluralize(displaySeconds, 'секунда', 'секунди', 'секунд');
+        }
+
+        /**
+         * ==========================================
+         * 5. РОЗРАХУНОК ТА ВІДОБРАЖЕННЯ СВЯТ
+         * ==========================================
+         */
+        function getNextHolidayDate(month, day, now) {
+            const currentYear = now.getFullYear();
+            let target = new Date(currentYear, month, day, 0, 0, 0);
+
+            // Якщо дата цього року вже минула (або сьогодні), беремо наступний рік
+            if (target <= now) {
+                target = new Date(currentYear + 1, month, day, 0, 0, 0);
+            }
+            return target;
+        }
+
+        function updateHolidays() {
+            const now = new Date();
+            const grid = document.getElementById('holidays-grid');
+
+            // Обчислюємо час до кожного свята і сортуємо від найближчого
+            const calculatedHolidays = HOLIDAYS.map(h => {
+                const targetDate = getNextHolidayDate(h.month, h.day, now);
+                const diffMs = targetDate - now;
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const days = Math.floor(totalSeconds / (3600 * 24));
+                const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                const formattedDate = targetDate.toLocaleDateString('uk-UA', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+
+                return { ...h, diffMs, days, hours, minutes, seconds, formattedDate };
+            }).sort((a, b) => a.diffMs - b.diffMs);
+
+            // Генеруємо HTML для кожної картки свята
+            grid.innerHTML = calculatedHolidays.map((h, index) => {
+                const isNearest = index === 0;
+                const cardClass = isNearest
+                    ? 'glass-card-highlight ring-4 ring-rose-300/40 relative overflow-hidden'
+                    : 'glass-card hover:bg-white/80 transition-colors';
+
+                const badgeHtml = isNearest
+                    ? `<span class="inline-block px-3 py-1 rounded-full bg-rose-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-sm mb-2">Найближче свято 🔥</span>`
+                    : '';
+
+                return `
+                    <article class="${cardClass} rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <div>
+                                    ${badgeHtml}
+                                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-rose-900">
+                                        ${h.emoji} ${h.name}
+                                    </h3>
+                                    <p class="text-xs sm:text-sm text-rose-600/80 mt-0.5">${h.formattedDate}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-4 gap-2 mt-4 pt-4 border-t border-rose-200/60 text-center">
+                            <div class="bg-white/60 rounded-xl py-2 px-1">
+                                <div class="text-lg sm:text-xl font-bold text-rose-600 tabular-nums">${h.days}</div>
+                                <div class="text-[10px] sm:text-xs text-rose-800/70">${pluralize(h.days, 'день', 'дні', 'днів')}</div>
+                            </div>
+                            <div class="bg-white/60 rounded-xl py-2 px-1">
+                                <div class="text-lg sm:text-xl font-bold text-rose-600 tabular-nums">${padZero(h.hours)}</div>
+                                <div class="text-[10px] sm:text-xs text-rose-800/70">${pluralize(h.hours, 'год', 'год', 'год')}</div>
+                            </div>
+                            <div class="bg-white/60 rounded-xl py-2 px-1">
+                                <div class="text-lg sm:text-xl font-bold text-rose-600 tabular-nums">${padZero(h.minutes)}</div>
+                                <div class="text-[10px] sm:text-xs text-rose-800/70">${pluralize(h.minutes, 'хв', 'хв', 'хв')}</div>
+                            </div>
+                            <div class="bg-white/60 rounded-xl py-2 px-1">
+                                <div class="text-lg sm:text-xl font-bold text-rose-600 tabular-nums">${padZero(h.seconds)}</div>
+                                <div class="text-[10px] sm:text-xs text-rose-800/70">${pluralize(h.seconds, 'сек', 'сек', 'сек')}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * ==========================================
+         * 6. ПЛАВАЮЧІ СЕРДЕЧКА НА ФОНІ
+         * ==========================================
+         */
+        function spawnBackgroundHeart() {
+            const container = document.getElementById('hearts-bg');
+            const heart = document.createElement('div');
+            const symbols = ['❤️', '💖', '💗', '💕', '🌸', '✨'];
+
+            heart.className = 'floating-heart';
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            const left = Math.random() * 100;
+            const duration = 9 + Math.random() * 10; // 9–19 секунд
+            const size = 14 + Math.random() * 18; // 14–32px
+            const drift = (Math.random() - 0.5) * 120;
+
+            heart.style.left = `${left}vw`;
+            heart.style.fontSize = `${size}px`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.setProperty('--drift', `${drift}px`);
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        /**
+         * ==========================================
+         * 7. ІНТЕРАКТИВ: КОНФЕТТІ ТА КОМПЛІМЕНТ
+         * ==========================================
+         */
+        function createConfettiBurst(x, y) {
+            const emojis = ['❤️', '💖', '💘', '💕', '🌹', '✨', '🥰'];
+            const count = 24;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-heart';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const velocity = 90 + Math.random() * 160;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity - 40;
+                const rot = (Math.random() - 0.5) * 360;
+                const duration = 0.8 + Math.random() * 0.5;
+
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.style.fontSize = `${18 + Math.random() * 14}px`;
+                el.style.setProperty('--tx', `${tx}px`);
+                el.style.setProperty('--ty', `${ty}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+                el.style.animationDuration = `${duration}s`;
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), duration * 1000);
+            }
+        }
+
+        function setupInteractiveButton() {
+            const btn = document.getElementById('love-btn');
+            const modal = document.getElementById('compliment-modal');
+            const card = document.getElementById('compliment-card');
+            const textEl = document.getElementById('compliment-text');
+            const closeBtn = document.getElementById('close-modal-btn');
+
+            btn.addEventListener('click', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                createConfettiBurst(centerX, centerY);
+
+                const randomCompliment = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+                textEl.textContent = randomCompliment;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                requestAnimationFrame(() => {
+                    modal.classList.remove('opacity-0');
+                    card.classList.remove('scale-95');
+                    card.classList.add('scale-100');
+                });
+            });
+
+            function closeModal() {
+                modal.classList.add('opacity-0');
+                card.classList.remove('scale-100');
+                card.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 300);
+            }
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+        }
+
+        /**
+         * ==========================================
+         * 8. ЗАПУСК ПРИ ЗАВАНТАЖЕННІ СТОРІНКИ
+         * ==========================================
+         */
+        window.addEventListener('DOMContentLoaded', () => {
+            updateMainCounter();
+            updateHolidays();
+            setupInteractiveButton();
+
+            // Оновлюємо лічильники щосекунди
+            setInterval(() => {
+                updateMainCounter();
+                updateHolidays();
+            }, 1000);
+
+            // Запускаємо плаваючі сердечка на фоні
+            for (let i = 0; i < 6; i++) {
+                setTimeout(spawnBackgroundHeart, i * 600);
+            }
+            setInterval(spawnBackgroundHeart, 1500);
+        });
+    </script>
+</body>
+</html>
